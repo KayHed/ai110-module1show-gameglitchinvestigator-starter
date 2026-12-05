@@ -4,19 +4,15 @@ Answer each question in 3 to 5 sentences. Be specific and honest about what actu
 
 ## 1. What was broken when you started?
 
-- What did the game look like the first time you ran it?
-- List at least two concrete bugs you noticed at the start  
-  (for example: "the hints were backwards").
+When I first ran the game, the interface appeared to work properly, but I noticed several issues while playing. The first bug was that the hints provided incorrect directions, making it difficult to guess the secret number. The second bug was that the New Game button reset the remaining attempts but did not allow me to start playing again. I also noticed that the game displayed one remaining attempt even though it had already indicated that I was out of attempts.
 
 **Bug Reproduction Log**
 
-Document at least 3 bugs you found. Add rows as needed.
-
 | Input | Expected Behavior | Actual Behavior | Console Output / Error |
 |-------|-------------------|-----------------|------------------------|
-| | | | |
-| | | | |
-| | | | |
+| Enter a guess of 1 when the secret number is 86. | The game should display "Go HIGHER!" | The game displays "Go LOWER!" | UI: Go LOWER! |
+| Click New Game after losing and submit a guess of 13. | The game should reset and accept new guesses. | The attempts reset to 8, but the game prevents the player from guessing again. | UI: Game over. Start a new game to try again. |
+| Submit an incorrect guess with one remaining attempt. | The remaining attempts should decrease to 0 and the game should end. | The game ends, but the remaining attempts indicator still displays 1. | UI: Out of attempts! The secret was 86. Score: -35 |
 
 ---
 
