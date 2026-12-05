@@ -18,30 +18,50 @@ When I first ran the game, the interface appeared to work properly, but I notice
 
 ## 2. How did you use AI as a teammate?
 
-- Which AI tools did you use on this project (for example: ChatGPT, Gemini, Copilot)?
-- Give one example of an AI suggestion that was correct (including what the AI suggested and how you verified the result).
-- Give one example of an AI suggestion you did not accept as written (including what the AI suggested, why you rejected or changed it, and how you verified your version). It does not have to be a suggestion that was wrong: over-engineered, out of scope, harder to read, or a poor fit for this codebase all count.
+I used ChatGPT to investigate bugs, understand their causes,
+and suggest improvements to the game. One correct suggestion
+was to reset all game-related session state variables when
+the New Game button was pressed. An AI suggestion that I did
+not accept as originally written was returning both the
+outcome and hint message from check_guess(), because the
+provided tests expected only a string. We modified the
+function to return only the outcome and verified the change
+using pytest.
 
 ---
 
 ## 3. Debugging and testing your fixes
 
-- How did you decide whether a bug was really fixed?
-- Describe at least one test you ran (manual or using pytest)  
-  and what it showed you about your code.
-- Did AI help you design or understand any tests? How?
+I used automated testing and manual gameplay to determine
+whether the bugs were fixed. I ran the three original pytest
+tests, and all three passed successfully. ChatGPT also helped
+me develop eight additional tests covering input validation,
+scoring, difficulty ranges, and numerical type consistency.
+These tests helped me evaluate individual functions without
+having to launch the entire Streamlit application.
 
 ---
 
 ## 4. What did you learn about Streamlit and state?
 
-- How would you explain Streamlit "reruns" and session state to a friend who has never used Streamlit?
+I learned that Streamlit reruns the Python script whenever
+a user interacts with a widget, such as pressing a button.
+Regular variables may be recreated during these reruns.
+Session state allows information such as the secret number,
+score, and remaining attempts to persist between interactions.
+When starting a new game, the relevant session state variables
+must be reset to prevent information from the previous game
+from affecting the new one.
 
 ---
 
 ## 5. Looking ahead: your developer habits
 
-- What is one habit or strategy from this project that you want to reuse in future labs or projects?
-  - This could be a testing habit, a prompting strategy, or a way you used Git.
-- What is one thing you would do differently next time you work with AI on a coding task?
-- In one or two sentences, describe how this project changed the way you think about AI generated code.
+One habit I want to reuse is documenting bugs before modifying
+the source code and creating automated tests to verify my
+solutions. Next time I work with AI, I will provide the
+existing test requirements before asking it to generate code.
+This project taught me that AI-generated code can appear
+functional while still containing logical errors. AI is a
+valuable development tool, but its suggestions should always
+be reviewed and tested.

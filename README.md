@@ -23,32 +23,47 @@ It wrote the code, ran away, and now the game is unplayable.
    - Run `pytest` in your terminal.
    - Keep fixing until all tests pass!
 
+
 ## 📝 Document Your Experience
 
-- [ ] Describe the game's purpose.
-- [ ] Detail which bugs you found.
-- [ ] Explain what fixes you applied.
+### Game Purpose
+
+The Impossible Guesser is a number guessing game built
+using Python and Streamlit. Players must guess a randomly
+generated secret number within a limited number of attempts,
+using higher and lower hints to guide their guesses.
+
+### Bugs Identified
+
+- Incorrect higher and lower hints.
+- New Game button failed to reset the game status.
+- Remaining attempts displayed outdated information.
+- Inconsistent integer and string comparisons.
+- Incorrect score calculations.
+- Incorrect difficulty ranges.
+- Invalid inputs consumed attempts.
+
+### Fixes Applied
+
+- Refactored the game logic into logic_utils.py.
+- Corrected the higher and lower hint messages.
+- Implemented a centralized game reset function.
+- Preserved the secret number using session state.
+- Updated the attempt counter after processing guesses.
+- Corrected scoring and difficulty behavior.
+- Added input validation and regression tests.
 
 ## 📸 Demo Walkthrough
 
-Describe your fixed game in numbered steps so a reader can follow along without watching a video:
-
-1. <!-- Describe this step -->
-2. <!-- Describe this step -->
-3. <!-- Describe this step -->
-4. <!-- Describe this step -->
-5. <!-- Add more steps as needed -->
-
-**Screenshot** *(optional)*: <!-- Insert a screenshot of your fixed, winning game here -->
+1. Launch the Streamlit application.
+2. Select Easy, Normal, or Hard difficulty.
+3. Enter an integer within the displayed range.
+4. Press Submit Guess to receive a higher or lower hint.
+5. Observe the updated remaining attempts and score.
+6. Continue guessing until the correct number is found
+   or all attempts are exhausted.
+7. Press New Game to reset the game and play again.
 
 ## 🧪 Test Results
 
-```
-# Paste your pytest output here, e.g.:
-# pytest tests/
-# ========================= X passed in 0.XXs =========================
-```
-
-## 🚀 Stretch Features
-
-- [ ] [If you choose to complete Challenge 4, describe the Enhanced UI changes here — a screenshot is optional]
+Paste the final pytest terminal output here.
